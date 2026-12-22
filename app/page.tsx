@@ -2,7 +2,9 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroOrbit from "@/components/HeroOrbit";
-
+import FreeDemoSection from "@/components/FreeDemoSection";
+import ProgrammesSection from "@/components/ProgrammesSection";
+import ResultsSection from "@/components/ResultsSection";
 import "./globals.css";
 
 import {
@@ -182,16 +184,14 @@ function Tag({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-semibold ${
-        dark
+      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12px] font-semibold ${dark
           ? "bg-white/10 text-white ring-1 ring-white/20 backdrop-blur"
           : "bg-white text-[#134883] shadow-sm ring-1 ring-[#134883]/10"
-      }`}
+        }`}
     >
       <span
-        className={`h-2 w-2 rounded-full ${
-          dark ? "bg-[#F2CF00]" : "bg-[#F2CF00]"
-        }`}
+        className={`h-2 w-2 rounded-full ${dark ? "bg-[#F2CF00]" : "bg-[#F2CF00]"
+          }`}
       />
       {children}
     </span>
@@ -228,7 +228,7 @@ export default function Home() {
       {/* ============================ HERO ============================ */}
 
       <section className="relative overflow-hidden bg-[#F5F5F7]">
-       <div className="relative mx-auto grid min-h-[560px] max-w-[1440px] items-center lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative mx-auto grid min-h-[560px] max-w-[1440px] items-center lg:grid-cols-[0.9fr_1.1fr]">
 
           {/* LEFT SIDE: TEXT */}
 
@@ -369,7 +369,7 @@ export default function Home() {
 
       {/* ========================== PROGRAMMES ========================== */}
 
-      
+
       {/* ========================== PROGRAMMES ========================== */}
 
       <section
@@ -491,7 +491,7 @@ export default function Home() {
 
       {/* ============================ APPROACH ============================ */}
 
-      <section id="approach" className={`scroll-mt-24 ${sectionPad}`}>
+      <section id="approach" className="scroll-mt-24 pt-12 pb-4 md:pt-16 md:pb-5">
         <div className="mx-auto max-w-[1240px]">
           <div className="mx-auto max-w-[700px] text-center">
             <Tag>The ASAT Difference</Tag>
@@ -534,12 +534,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      <FreeDemoSection />
       {/* =========================== ADMISSIONS =========================== */}
 
       <section
         id="admissions"
-        className="scroll-mt-24 bg-[#F5F5F7] px-5 py-14 sm:px-10 sm:py-16 lg:py-20"
+        className="scroll-mt-24 bg-[#F5F5F7] px-5 pt-14 pb-4 sm:px-10 sm:pt-16 sm:pb-5 lg:pt-20 lg:pb-6"
       >
         <div className="mx-auto max-w-[1240px]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -604,7 +604,7 @@ export default function Home() {
           </ol>
         </div>
       </section>
-
+      <ProgrammesSection />
       {/* ======================= SCHOLARSHIP (ASAT) ======================= */}
 
       <section id="asat" className={`scroll-mt-24 ${sectionPad}`}>
@@ -711,7 +711,7 @@ export default function Home() {
 
       <section
         id="results"
-        className={`scroll-mt-24 bg-[#F5F5F7] ${sectionPad}`}
+        className={`scroll-mt-24 bg-[#F5F5F7] pt-16 pb-4`}
       >
         <div className="mx-auto max-w-[1240px]">
           <div className="mx-auto max-w-[680px] text-center">
@@ -761,7 +761,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      <ResultsSection />
       {/* ============================== FAQ ============================== */}
 
       <section id="faq" className={`scroll-mt-24 ${sectionPad}`}>
@@ -813,7 +813,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
       <Footer />
     </main>
   );
