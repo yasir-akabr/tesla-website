@@ -31,6 +31,13 @@ const quickQuestions = [
   "How do I login?",
 ];
 
+const initialMessages: Message[] = [
+  {
+    role: "bot",
+    text: "Welcome to TESLA Medical & IIT Classes! 👋\n\nI'm your TESLA Assistant. Ask me about our courses, admissions, scholarships, student login or contact details.",
+  },
+];
+
 function getBotReply(question: string): Message {
   const q = question.toLowerCase().trim();
 
@@ -334,15 +341,11 @@ function getBotReply(question: string): Message {
 export default function TeslaChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "bot",
-      text: "Welcome to TESLA Medical & IIT Classes! 👋\n\nI'm your TESLA Assistant. Ask me about our courses, admissions, scholarships, student login or contact details.",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [isTyping, setIsTyping] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const replyTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
@@ -366,24 +369,48 @@ export default function TeslaChatbot() {
     setInput("");
     setIsTyping(true);
 
-    window.setTimeout(() => {
+    replyTimeoutRef.current = window.setTimeout(() => {
       const reply = getBotReply(question);
 
       setMessages((prev) => [...prev, reply]);
       setIsTyping(false);
+      replyTimeoutRef.current = null;
     }, 650);
   };
 
+  // Reset conversation without closing the chatbot
   const resetChat = () => {
-    setMessages([
-      {
-        role: "bot",
-        text: "Welcome back! 👋 How can I help you with TESLA Medical & IIT Classes?",
-      },
-    ]);
+    if (replyTimeoutRef.current !== null) {
+      window.clearTimeout(replyTimeoutRef.current);
+      replyTimeoutRef.current = null;
+    }
+
+    setMessages(initialMessages);
     setInput("");
     setIsTyping(false);
   };
+
+  // Close chatbot and automatically clear conversation history
+  const closeChat = () => {
+    if (replyTimeoutRef.current !== null) {
+      window.clearTimeout(replyTimeoutRef.current);
+      replyTimeoutRef.current = null;
+    }
+
+    setIsOpen(false);
+    setMessages(initialMessages);
+    setInput("");
+    setIsTyping(false);
+  };
+
+  // Clean up pending reply when component unmounts
+  useEffect(() => {
+    return () => {
+      if (replyTimeoutRef.current !== null) {
+        window.clearTimeout(replyTimeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="fixed bottom-5 right-5 z-[9999] font-sans">
@@ -449,7 +476,7 @@ export default function TeslaChatbot() {
                 </button>
 
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeChat}
                   aria-label="Close chat"
                   className="rounded-lg p-2 text-white/80 transition hover:bg-white/10 hover:text-white"
                 >
@@ -513,7 +540,7 @@ export default function TeslaChatbot() {
                       }
                       onClick={() => {
                         if (!message.link?.startsWith("http")) {
-                          setIsOpen(false);
+                          closeChat();
                         }
                       }}
                       className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[#F2CF00] px-3 py-2.5 text-xs font-extrabold text-[#071F40] transition hover:bg-[#E4BD00]"
