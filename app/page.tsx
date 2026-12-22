@@ -2,7 +2,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroOrbit from "@/components/HeroOrbit";
-import TeslaChatbot from "@/components/TeslaChatbot";
+
 import "./globals.css";
 
 import {
@@ -813,7 +813,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-<TeslaChatbot />
+      
       <Footer />
     </main>
   );
