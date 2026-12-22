@@ -2,6 +2,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroOrbit from "@/components/HeroOrbit";
+import TeslaChatbot from "@/components/TeslaChatbot";
 import "./globals.css";
 
 import {
@@ -227,11 +228,11 @@ export default function Home() {
       {/* ============================ HERO ============================ */}
 
       <section className="relative overflow-hidden bg-[#F5F5F7]">
-        <div className="relative mx-auto grid min-h-[560px] max-w-[1440px] items-center lg:grid-cols-[0.9fr_1.1fr]">
+       <div className="relative mx-auto grid min-h-[560px] max-w-[1440px] items-center lg:grid-cols-[0.9fr_1.1fr]">
 
           {/* LEFT SIDE: TEXT */}
 
-          <div className="relative z-10 px-5 py-14 sm:px-10 lg:py-16 lg:pl-16 xl:pl-24">
+          <div className="relative z-10 px-5 py-7 sm:px-10 lg:py-8 lg:pl-16 xl:pl-24">
             <Tag>Admission &amp; Scholarship Test</Tag>
 
             <h1 className="mt-5 max-w-[600px] text-[36px] font-bold leading-[1.1] tracking-[-0.04em] sm:text-5xl lg:text-[50px] xl:text-[54px]">
@@ -812,7 +813,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+<TeslaChatbot />
       <Footer />
     </main>
   );

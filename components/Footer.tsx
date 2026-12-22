@@ -17,8 +17,8 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 
 const usefulLinks = [
-  ["About Us", "#about"],
-  ["Contact Us", "#contact"],
+  ["About Us", "/about"],
+  ["Contact Us", "/contact"],
   ["T&C", "/terms-and-conditions"],
 ];
 
@@ -231,7 +231,7 @@ export default function Footer() {
           <p className="text-[10px] font-semibold uppercase leading-[16px] tracking-[0.8px] text-[#134883]">
             © 2024 TESLA SPEEDLABS MEDICAL AND IIT CLASSES
             <br />
-            DESIGNED BY BUCKET DIGITAL AGENCY
+            DESIGNED BY LEEEP
           </p>
 
           <div className="flex flex-wrap items-center gap-6 text-[12px] text-gray-600">
